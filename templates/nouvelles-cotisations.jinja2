@@ -1,0 +1,82 @@
+Bonjour {{ fullname }},
+
+{% if vpn + collect > 0 and membership > 0 %}
+Vous recevez ce message car vous êtes membre de Neutrinet et vous utilisez un des services de l'association, que ce soit un VPN ou une ligne internet.
+{% elif vpn == 0 and collect > 0 %}
+Vous recevez ce message car vous avez {{ 'une ligne' if collect == 1 else 'des lignes' }} internet chez Neutrinet, mais vous n'êtes pas membre de l'association.
+{% elif vpn > 0 and collect == 0 %}
+Vous recevez ce message car vous utilisez le VPN de Neutrinet, mais vous ne payez pas de cotisation.
+{% elif membership > 0 %}
+Vous recevez ce message car vous êtes membre de Neutrinet.
+{% else %}
+Vous recevez ce message car vous avez été récemment en contact avec Neutrinet, que ce soit en tant que membre ou dans le cadre d'un des services de Neutrinet (VPN ou ligne internet).
+{% endif %}
+
+À partir du 1er janvier 2027, le mode de fonctionnement des cotisations va changer. Il y aura quatre tranches de cotisation possibles que vous pourrez choisir en fonction de vos revenus :
+- précaire (30€/an)
+- normale (60€/an)
+- soutien (120€/an)
+- mécène (240€/an)
+
+Pour bénéficier d'un service de Neutrinet, vous devrez adhérer à l'association et être en ordre de cotisation. Peu importe le nombre de services que vous utilisez, vous paierez la même cotisation.
+
+Voici également ce qui change en terme de tarification :
+- Le service VPN que nous fournissons n'est plus à prix libre, il est désormais à 5€/mois.
+- Le prix de nos lignes internet diminue de 5€/mois pour le tarif normal, et de 2€/mois pour le tarif précaire.
+- Nous avons ajouté un tarif soutien pour nos lignes internet au tarif soutien, qui correspond au tarif normal avant la diminution de 5€/mois.
+
+{% if vpn + collect == 0 and membership > 0 %}
+Sauf erreur, vous n'avez aucun service chez nous, mais vous payez actuellement une cotisation de {{ membership }}€/an.
+{% elif vpn + collect == 0 %}
+Sauf erreur, vous n'avez aucun service chez nous et vous ne payez pas de cotisation actuellement.
+{% else %}
+{%   if membership > 0 %}
+Sauf erreur, vous payez actuellement une cotisation de {{ membership }}€/an, et vous avez les services suivants chez nous:
+{%   else %}
+Sauf erreur, vous ne payez pas de cotisation actuellement, mais vous avez les services suivants chez nous:
+{%   endif %}
+{%   if vpn > 0 %}
+- {{ vpn }} compte{{ 's' if vpn > 1 else '' }} VPN
+{%   endif %}
+{%   if collect > 0 %}
+- {{ collect }} ligne{{ 's' if collect > 1 else '' }} internet
+{%   endif %}
+{% endif %}
+
+{% if membership_suggestion_high_diff == 0 %}
+Nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an, ce qui ne ferait aucune différence pour vous.
+{% elif membership_suggestion_high_diff > 0 and membership_suggestion_high != 'précaire' %}
+Si vous le pouvez, nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une augmentation de {{ membership_suggestion_high_diff | abs }}€ pour vous{% endif %}.
+{% else %}
+Nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an, ce qui ferait une {{ 'augmentation' if membership_suggestion_high_diff > 0 else 'diminution' }} de {{ membership_suggestion_high_diff | abs }}€ pour vous.
+{% endif %}
+{% if vpn > 0 and collect == 0 %}
+{%   if membership > 0 %}
+En effet, en plus de cette nouvelle cotisation, vous paierez également {{ vpn_income }}€ sur un an pour le{{ 's' if vpn > 1 else '' }} compte{{ 's' if vpn > 1 else '' }} VPN.
+{%   else %}
+En plus de cette nouvelle cotisation, vous paierez également {{ vpn_income }}€ sur un an pour le{{ 's' if vpn > 1 else '' }} compte{{ 's' if vpn > 1 else '' }} VPN.
+{%   endif %}
+{% elif vpn == 0 and collect > 0 %}
+En effet, malgré cette nouvelle cotisation, vous bénéficierez d'une diminution de {{ -collect_loss }}€ sur un an pour {{ 'la ligne' if collect == 1 else 'les lignes' }} internet.
+{% elif vpn > 0 and collect > 0 %}
+En effet, en plus de cette nouvelle cotisation, vous paierez également {{ vpn_income }}€ sur un an pour le{{ 's' if vpn > 1 else '' }} compte{{ 's' if vpn > 1 else '' }} VPN, mais vous bénéficierez d'une diminution de {{ -collect_loss }}€ pour {{ 'la ligne' if collect == 1 else 'les lignes' }} internet.
+{% endif %}
+{% if vpn > 0 and (membership_suggestion_high_price + vpn_income - collect_loss | abs) > 0 %}
+Au total, vous paierez donc {{ membership_suggestion_high_price + vpn_income - collect_loss | abs }}€/an.
+{% endif %}
+{% if membership_suggestion_high != membership_suggestion_low and membership_suggestion_low_diff == 0 %}
+
+Vous pourriez également prendre une cotisation {{ membership_suggestion_low }} à {{ membership_suggestion_low_price }}€/an, ce qui ne ferait aucune différence pour vous.
+{% elif membership_suggestion_high != membership_suggestion_low %}
+
+Vous pourriez également prendre une cotisation {{ membership_suggestion_low }} à {{ membership_suggestion_low_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une {{ 'augmentation' if membership_suggestion_low_diff > 0 else 'diminution' }} de {{ membership_suggestion_low_diff | abs }}€ pour vous{% endif %}.
+{% endif %}
+{% if membership_suggestion_high == 'mécène' and membership_suggestion_high_diff < 0 %}
+
+Si vous le souhaitez, vous pouvez également faire un don pour un montant annuel de {{ membership_suggestion_high_diff | abs }}€ ({{ (membership_suggestion_high_diff/12) | abs | int }}€/mois) afin de compléter la différence.
+{% endif %}
+
+Si vous avez des questions ou besoin de plus d'informations, n'hésitez pas à nous contacter en répondant à ce message ou sur notre chat Mattermost (https://chat.neutrinet.be).
+
+Douce journée,
+Le hub admin
