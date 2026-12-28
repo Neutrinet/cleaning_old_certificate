@@ -1,12 +1,13 @@
 # /usr/bin/env python3
 # -*- coding: utf-8 -*-
 import datetime
-from dateutil.relativedelta import relativedelta
-import ldap
 import logging
+from pprint import pprint
+
+import ldap
 import psycopg2
 import psycopg2.extras
-from pprint import pprint
+from dateutil.relativedelta import relativedelta
 
 
 class GetUsersExpire:
