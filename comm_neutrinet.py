@@ -42,8 +42,17 @@ if __name__ == "__main__":
     date = datetime.now().strftime("%Y-%m-%d")
 
     with open(args.csv_file, "r") as ifd:
-        users = csv.DictReader(ifd)
+        users = csv.DictReader(ifd, delimiter=";")
         for user_info in users:
+            for key, value in user_info.items():
+                try:
+                    user_info[key] = int(value)
+                except ValueError:
+                    try:
+                        user_info[key] = float(value.replace(",", "."))
+                    except ValueError:
+                        pass
+
             pprint(user_info)
 
             SendEmail(
