@@ -1,29 +1,40 @@
-Bonjour {{ fullname }},
+Aloha {{ fullname }},
 
 {% if vpn + collect > 0 and membership > 0 %}
-Vous recevez ce message car vous êtes membre de Neutrinet et vous utilisez un des services de l'association, que ce soit un VPN ou une ligne internet.
+{%   if vpn > 0 and collect == 0 %}
+Vous recevez ce message car vous êtes membre de Neutrinet et vous utilisez le service de VPN de l'association.
+{%   elif vpn == 0 and collect > 0 %}
+Vous recevez ce message car vous êtes membre de Neutrinet et vous utilisez {{ 'une ligne' if collect == 1 else 'des lignes' }} internet de l'association.
+{%   elif vpn > 0 and collect > 0 %}
+Vous recevez ce message car vous êtes membre de Neutrinet et vous utilisez un des services de l'association, à savoir le VPN et {{ 'une ligne' if collect == 1 else 'des lignes' }} internet.
+{%   endif %}
 {% elif vpn == 0 and collect > 0 %}
 Vous recevez ce message car vous avez {{ 'une ligne' if collect == 1 else 'des lignes' }} internet chez Neutrinet, mais vous n'êtes pas membre de l'association.
 {% elif vpn > 0 and collect == 0 %}
-Vous recevez ce message car vous utilisez le VPN de Neutrinet, mais vous ne payez pas de cotisation.
+Vous recevez ce message car vous utilisez le VPN de Neutrinet, mais vous n'êtes pas membre de l'association.
 {% elif membership > 0 %}
 Vous recevez ce message car vous êtes membre de Neutrinet.
 {% else %}
 Vous recevez ce message car vous avez été récemment en contact avec Neutrinet, que ce soit en tant que membre ou dans le cadre d'un des services de Neutrinet (VPN ou ligne internet).
 {% endif %}
 
-À partir du 1er janvier 2027, le mode de fonctionnement des cotisations va changer. Il y aura quatre tranches de cotisation possibles que vous pourrez choisir en fonction de vos revenus :
+À partir du 1er janvier 2027, le mode de fonctionnement des cotisations va changer pour que celles-ci ne soient plus liées à notre service de VPN.
+Il y aura quatre tranches de cotisation possibles que vous pourrez choisir en fonction de vos revenus :
 - précaire (30€/an)
 - normale (60€/an)
 - soutien (120€/an)
 - mécène (240€/an)
 
-Pour bénéficier d'un service de Neutrinet, vous devrez adhérer à l'association et être en ordre de cotisation. Peu importe le nombre de services que vous utilisez, vous paierez la même cotisation.
+Cette décision a été discutée lors de nos réunions mensuelles, puis débattue et validée lors de notre A.G. du 28 novembre 2026. Pour rappel, nos réunions et A.G. sont ouvertes à tous·tes, vous êtes donc les bienvenu·es !
+
+Dorénavant, pour bénéficier d'un service de Neutrinet, vous devrez être membre adhérent·e de l'association et avoir payé la cotisation annuelle. Peu importe le nombre de services que vous utilisez, vous paierez la même cotisation.
 
 Voici également ce qui change en terme de tarification :
 - Le service VPN que nous fournissons n'est plus à prix libre, il est désormais à 5€/mois.
 - Le prix de nos lignes internet diminue de 5€/mois pour le tarif normal, et de 2€/mois pour le tarif précaire.
-- Nous avons ajouté un tarif soutien pour nos lignes internet au tarif soutien, qui correspond au tarif normal avant la diminution de 5€/mois.
+- Nous avons ajouté un tarif soutien pour nos lignes internet, qui est 5€ plus cher que le tarif normal.
+
+Pour consulter la liste des tarifs en vigueur : https://wiki.neutrinet.be/fr/administration/banks#tarifs
 
 {% if vpn + collect == 0 and membership > 0 %}
 Sauf erreur, vous n'avez aucun service chez nous, mais vous payez actuellement une cotisation de {{ membership }}€/an.
@@ -41,14 +52,16 @@ Sauf erreur, vous ne payez pas de cotisation actuellement, mais vous avez les se
 {%   if collect > 0 %}
 - {{ collect }} ligne{{ 's' if collect > 1 else '' }} internet
 {%   endif %}
+
+Nous vous proposons un comparatif entre votre situation actuelle et la situation à partir du 1er janvier 2027 tout en tenant compte de votre cotisation et des nouveaux tarifs.
 {% endif %}
 
 {% if membership_suggestion_high_diff == 0 %}
 Nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an, ce qui ne ferait aucune différence pour vous.
 {% elif membership_suggestion_high_diff > 0 and membership_suggestion_high != 'précaire' %}
-Si vous le pouvez, nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une augmentation de {{ membership_suggestion_high_diff | abs }}€ pour vous{% endif %}.
+Si vous le pouvez, nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une augmentation de {{ membership_suggestion_high_diff | abs | round(2) }}€ pour vous{% endif %}.
 {% else %}
-Nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an, ce qui ferait une {{ 'augmentation' if membership_suggestion_high_diff > 0 else 'diminution' }} de {{ membership_suggestion_high_diff | abs }}€ pour vous.
+Nous vous suggérons de prendre une cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€/an, ce qui ferait une {{ 'augmentation' if membership_suggestion_high_diff > 0 else 'diminution' }} de {{ membership_suggestion_high_diff | abs | round(2) }}€ pour vous.
 {% endif %}
 {% if vpn > 0 and collect == 0 %}
 {%   if membership > 0 %}
@@ -69,12 +82,15 @@ Au total, vous paierez donc {{ membership_suggestion_high_price + vpn_income - c
 Vous pourriez également prendre une cotisation {{ membership_suggestion_low }} à {{ membership_suggestion_low_price }}€/an, ce qui ne ferait aucune différence pour vous.
 {% elif membership_suggestion_high != membership_suggestion_low %}
 
-Vous pourriez également prendre une cotisation {{ membership_suggestion_low }} à {{ membership_suggestion_low_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une {{ 'augmentation' if membership_suggestion_low_diff > 0 else 'diminution' }} de {{ membership_suggestion_low_diff | abs }}€ pour vous{% endif %}.
+Vous pourriez également prendre une cotisation {{ membership_suggestion_low }} à {{ membership_suggestion_low_price }}€/an{% if (membership > 0 or vpn + collect == 0) and (vpn + collect + membership) > 0 %}, ce qui ferait une {{ 'augmentation' if membership_suggestion_low_diff > 0 else 'diminution' }} de {{ membership_suggestion_low_diff | abs | round(2) }}€ pour vous{% endif %}.
 {% endif %}
 {% if membership_suggestion_high == 'mécène' and membership_suggestion_high_diff < 0 %}
 
 Si vous le souhaitez, vous pouvez également faire un don pour un montant annuel de {{ membership_suggestion_high_diff | abs }}€ ({{ (membership_suggestion_high_diff/12) | abs | int }}€/mois) afin de compléter la différence.
 {% endif %}
+
+Veuillez nous faire part de votre choix en répondant à ce mail avant le 24 janvier 2027.
+Sans réponse de votre part avant cette date, nous partirons du principe que vous prenez la cotisation {{ membership_suggestion_high }} à {{ membership_suggestion_high_price }}€.
 
 Si vous avez des questions ou besoin de plus d'informations, n'hésitez pas à nous contacter en répondant à ce message ou sur notre chat Mattermost (https://chat.neutrinet.be).
 

@@ -46,7 +46,7 @@ class SendEmail:
             self.template = os.path.basename(template)
 
         file_loader = FileSystemLoader(templates_dir)
-        self.env = Environment(loader=file_loader)
+        self.env = Environment(loader=file_loader, trim_blocks=True, lstrip_blocks=True)
 
         self.logger.info("create ticket for " + self.infos_user["email"])
 
