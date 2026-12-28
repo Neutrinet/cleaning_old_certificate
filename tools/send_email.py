@@ -70,10 +70,8 @@ class SendEmail:
             fullname = self.infos_user.get("fullname")
 
         if fullname:
-            recipient = (
-                '"{fullname}" <{email}>'.format(
-                    fullname=fullname, email=self.infos_user["email"]
-                ),
+            recipient = '"{fullname}" <{email}>'.format(
+                fullname=fullname, email=self.infos_user["email"]
             )
         else:
             recipient = self.infos_user["email"]
@@ -102,6 +100,11 @@ class SendEmail:
             json=data,
             headers={"Authorization": "Token token=" + self.zammad_token},
         )
+        if self.ticket.status_code >= 400:
+            raise RuntimeError(
+                "Zammad error: {error}".format(error=self.ticket.json()["error"])
+            )
+
         self.ticket_id = self.ticket.json()["id"]
 
     def _generated_email(self):
@@ -147,8 +150,12 @@ class SendEmail:
             "internal": True,
         }
 
-        respond = requests.post(
+        response = requests.post(
             self.zammad_url + "/api/v1/ticket_articles",
             json=data,
             headers={"Authorization": "Token token=" + self.zammad_token},
         )
+        if response.status_code >= 400:
+            raise RuntimeError(
+                "Zammad error: {error}".format(error=response.json()["error"])
+            )
