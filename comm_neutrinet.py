@@ -51,7 +51,7 @@ if __name__ == "__main__":
                     try:
                         user_info[key] = float(value.replace(",", "."))
                     except ValueError:
-                        pass
+                        user_info[key] = value.strip()
 
             pprint(user_info)
 
