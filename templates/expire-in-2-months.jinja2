@@ -1,18 +1,13 @@
 Bonjour {{ firstname }} {{ lastname }},
 
-Dans {{ delta_day }} jours, votre certificat de connexion au VPN de Neutrinet expirerera.
-À ce moment-là, vous (ou votre Brique Internet) ne pourrez plus vous y connecter.
+Dans {{ delta_day }} jours, votre certificat de connexion au VPN de Neutrinet expirera. À ce moment-là, vous (ou votre Brique Internet) ne pourrez plus vous y connecter.
 
-Pour résoudre ce souci, vous trouverez de la documentation sur cette page : https://wiki.neutrinet.be/fr/vpn/renew-cert
-Vous pouvez y jeter un œil dès maintenant afin de ne subir aucune coupure.
+Si vous utilisez Yunohost et avez l'application Neutrinet installée, vous ne devez rien faire : le certificat de connexion au VPN sera renouvelé automatiquement par l'application. Vérifiez donc bien que l'application Neutrinet est installée afin de ne subir aucune coupure.
 
-Si vous utilisez Yunohost et avez l'application Neutrinet installée, vous ne devez rien faire : le certificat de connexion au VPN sera renouvelé automatiquement par l'application.
+Si vous n'utilisez pas Yunohost, vous trouverez de la documentation sur cette page pour renouveler le certificat : https://wiki.neutrinet.be/fr/vpn/renew-cert
 
-Si vous avez des difficultés, nous vous proposons de passer à l'une de nos rencontres du 4e dimanche du mois.
+Enfin, si vous avez des difficultés ou des questions, nous vous proposons de passer à l'une de nos rencontres du 2e dimanche du mois.
 Vous pouvez également poser vos questions en répondant à ce message ou sur notre chat Mattermost (https://chat.neutrinet.be).
-
-Afin d'optimiser l'assignation des IPv4, les adresses dont le certificat a expiré et n'a pas été renouvelé depuis 3 mois seront libérées pour les futurs membres.
-Sans action de votre part, votre IP sera libérée le {{ remove_at.strftime("%d/%m/%Y") }}.
 
 Voici les informations que nous avons concernant ce certificat :
     IPV4 : {{ ipv4 }}
@@ -20,7 +15,7 @@ Voici les informations que nous avons concernant ce certificat :
     IPV6 : {{ ipv6 }}
 {%- endif %}
 
-Nous en profitons pour vous rappeler que le VPN fourni par Neutrinet est à prix libre (±10€/mois conseillé). Vous trouverez nos informations bancaires sur notre wiki (https://wiki.neutrinet.be/fr/administration/banks). 
+Nous en profitons pour vous rappeler que le VPN fourni Neutrinet est à 5€/mois. Pour bénéficier de ce service, vous devez être membre de l'association et en ordre de cotisation. Vous trouverez tous les détails concernant nos cotisations et nos informations bancaires sur notre wiki : https://wiki.neutrinet.be/fr/administration/banks
 
 Cordialement,
 L'équipe de Neutrinet asbl
@@ -28,25 +23,19 @@ L'équipe de Neutrinet asbl
 https://neutrinet.be
 https://chat.neutrinet.be
 https://wiki.neutrinet.be
-https://neutrinet.be/fr/#install-party
 
 ======
 
 Hello {{ firstname }} {{ lastname }},
 
-In {{ delta_day }} days, your Neutrinet VPN certificate will expire.
-At that time, you (or your Internet Cube) will no longer be connected to the VPN.
+In {{ delta_day }} days, your Neutrinet VPN certificate will expire. At that time, you (or your Internet Cube) will no longer be connected to the VPN.
 
-To solve this issue, you'll find some renewal instructions here: https://wiki.neutrinet.be/en/vpn/renew-cert
-You can take a look at them right now to avoid any interruption.
+If you are using Yunohost and have the Neutrinet application installed, you don't have to do anything: the VPN certificate will be renewed automatically by the app. Please check that the Neturinet application is installed to avoid any interruption.
 
-If you are using Yunohost and have the Neutrinet application installed, you don't have to do anything: the VPN certificate will be renewed automatically by the app.
+If you are not using Yunohost, you'll find some renewal instructions here: https://wiki.neutrinet.be/en/vpn/renew-cert
 
-If you encounter any trouble, Neutrinet's meetings are held every 4th Sunday of the month.
+If you have any question or encounter any trouble, Neutrinet's meetings are held every 2nd Sunday of the month.
 You can also ask us any question by replying to this email or on our Mattermost chat (https://chat.neutrinet.be).
-
-To optimize IPv4 assignments, addresses with invalid certificate for more than 3 months will be released and might be distributed to new members.
-Without any action on your part, your IP will be reassigned on {{ remove_at.strftime("%d/%m/%Y") }}.
 
 We have the following information regarding this certificate:
     IPV4 : {{ ipv4 }}
@@ -54,7 +43,7 @@ We have the following information regarding this certificate:
     IPV6 : {{ ipv6 }}
 {%- endif %}
 
-We would like to remind you that this VPN is provided by Neutrinet with a pay what you want policy (±10€/month recommended). You'll find our bank details on our wiki (https://wiki.neutrinet.be/en/administration/banks).
+We would like to remind you that this VPN is provided by Neutrinet at 5€/month. To use this service, you must be a member of the association and up-to-date with your contributions. You'll find all details about our membership fees and our bank information on our wiki: https://wiki.neutrinet.be/fr/administration/banks
 
 Sincerely,
 The Neutrinet asbl team
@@ -62,4 +51,3 @@ The Neutrinet asbl team
 https://neutrinet.be
 https://chat.neutrinet.be
 https://wiki.neutrinet.be
-https://neutrinet.be/en/#install-party
