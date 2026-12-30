@@ -56,7 +56,7 @@ if __name__ == "__main__":
             pprint(user_info)
 
             SendEmail(
-                config=config["zammad"],
+                config=config,
                 template=args.template_file,
                 infos_user=user_info,
                 subject=args.subject,

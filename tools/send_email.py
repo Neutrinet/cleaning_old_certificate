@@ -25,8 +25,8 @@ class SendEmail:
         self.logger = logging.getLogger(__name__)
         self.logger.info("Initialise")
 
-        self.zammad_url = config["url"]
-        self.zammad_token = config["token"]
+        self.zammad_url = config["zammad"]["url"]
+        self.zammad_token = config["zammad"]["token"]
 
         self.template = template
         self.infos_user = infos_user

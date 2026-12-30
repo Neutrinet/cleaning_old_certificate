@@ -1,2 +1,14 @@
 [postgresql]
 database=
+
+[template]
+template_dir=templates
+
+[ldap]
+dsn=
+dn=
+password=
+
+[zammad]
+url=
+token=

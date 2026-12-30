@@ -41,7 +41,7 @@ if __name__ == "__main__":
 
     for user_ago_2_months in users_ago_2_months:
         SendEmail(
-            config=config["zammad"],
+            config=config,
             template="expire-ago-2-months",
             infos_user=user_ago_2_months,
             subject=subject,
@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
     for user_today in users_today:
         SendEmail(
-            config=config["zammad"],
+            config=config,
             template="expire-today",
             infos_user=user_today,
             subject=subject,
@@ -59,7 +59,7 @@ if __name__ == "__main__":
 
     for user_in_15_days in users_in_15_days:
         SendEmail(
-            config=config["zammad"],
+            config=config,
             template="expire-in-15-days",
             infos_user=user_in_15_days,
             subject=subject,
@@ -68,7 +68,7 @@ if __name__ == "__main__":
 
     for user_in_2_months in users_in_2_months:
         SendEmail(
-            config=config["zammad"],
+            config=config,
             template="expire-in-2-months",
             infos_user=user_in_2_months,
             subject=subject,
